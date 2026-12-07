@@ -1,0 +1,14 @@
+[Unit]
+Description=UFQ backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ufq
+WorkingDirectory=/opt/ufq
+ExecStart=/opt/ufq/venv/bin/python run.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

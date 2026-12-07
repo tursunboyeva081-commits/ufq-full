@@ -1,0 +1,5 @@
+# Cloudflare Tunnel ishlatmasangiz: domen A-yozuvi server IP'siga qaratilgan bo'lsin.
+# Caddy HTTPS sertifikatni o'zi oladi.
+ufq.sizning-domeningiz.uz {
+    reverse_proxy 127.0.0.1:8000
+}

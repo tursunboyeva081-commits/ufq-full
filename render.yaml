@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ufq-app
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: UFQ_HOST
+        value: 0.0.0.0
+      - key: UFQ_DB
+        value: /tmp/ufq.db
+      - key: UFQ_DEV
+        value: "0"
+      - key: UFQ_RUN_BOT
+        value: "0"
+      - key: UFQ_SECRET
+        generateValue: true
+      - key: UFQ_ADMIN_KEY
+        generateValue: true
+      - key: UFQ_BOT_TOKEN
+        sync: false

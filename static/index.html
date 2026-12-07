@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>UFQ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0f1220;--card:#181c30;--card2:#1f2440;--text:#f2f4ff;--muted:#8d93b5;--accent:#7c5cff;--accent2:#22d3a6;--warn:#ffb020;--danger:#ff5d73;--line:#2a3050}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0}
+.hidden{display:none!important}
+#login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px}
+.logo{font-size:44px;font-weight:800;letter-spacing:3px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;color:transparent}
+.tag{color:var(--muted);margin:6px 0 30px}
+.field{width:100%;background:var(--card);border:1px solid var(--line);color:var(--text);padding:15px;border-radius:14px;font-size:17px;margin-bottom:12px;outline:none}
+.field:focus{border-color:var(--accent)}
+.btn{width:100%;padding:15px;border-radius:14px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),#5b8cff)}
+.codebox{background:var(--card2);border:1px dashed var(--accent);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px}
+.codebox small{display:block;color:var(--muted);margin-bottom:6px}
+.codebox b{font-size:30px;letter-spacing:8px;color:var(--accent2)}
+#app{padding-bottom:84px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:2px;font-size:20px}
+.langs button{background:var(--card);color:var(--muted);padding:6px 10px;border-radius:10px;margin-left:4px;font-size:13px;font-weight:700}
+.langs button.on{background:var(--accent);color:#fff}
+.page{padding:14px 16px}
+.h{font-size:20px;font-weight:800;margin:4px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{flex:0 0 auto;background:var(--card);color:var(--muted);padding:8px 14px;border-radius:20px;font-size:14px;font-weight:600}
+.chip.on{background:var(--accent);color:#fff}
+.card{background:var(--card);border-radius:18px;margin-bottom:14px;overflow:hidden;border:1px solid var(--line)}
+.img{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#232a52,#2c1f4d)}
+.cb{padding:12px 14px}
+.title{font-weight:700;font-size:16px}
+.shop{color:var(--muted);font-size:13px;margin-top:3px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-size:18px;font-weight:800;color:var(--accent2)}
+.sub{color:var(--muted);font-size:12px}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;background:var(--card2)}
+.b-open{color:var(--accent2)}.b-sealed{color:var(--warn)}.b-buy{color:#5b8cff}
+.star{color:var(--warn);font-weight:700}
+.bid{background:var(--accent);color:#fff;padding:9px 16px;border-radius:12px;font-weight:700}
+.sell label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+.up{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin-bottom:6px}
+.note{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.5}
+.shoprow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.rank{width:30px;height:30px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-weight:800}
+.rank.r1{background:var(--warn);color:#000}
+.av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:22px}
+.grow{flex:1}
+.acc{background:linear-gradient(135deg,var(--accent),#5b8cff);border-radius:20px;padding:20px;margin-bottom:14px}
+.acc .big{font-size:30px;font-weight:800}
+.menu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button .ic{font-size:21px}
+nav button.on{color:var(--accent2)}
+nav button.plus .ic{background:linear-gradient(135deg,var(--accent),#5b8cff);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:-22px;box-shadow:0 6px 18px rgba(124,92,255,.5)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--accent);color:var(--text);padding:12px 18px;border-radius:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="logo">UFQ</div>
+  <div class="tag" id="t_tag"></div>
+  <input class="field" id="phone" type="tel" value="+998 ">
+  <button class="btn" id="getcode"></button>
+  <div id="codezone" class="hidden" style="margin-top:14px">
+    <div class="codebox"><small id="t_codehint"></small><b id="democode">4821</b></div>
+    <input class="field" id="code" type="tel" maxlength="4" placeholder="____">
+    <button class="btn" id="enter"></button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top">
+    <div class="brand">UFQ</div>
+    <div class="langs">
+      <button data-l="uz" class="on">UZ</button><button data-l="ru">RU</button><button data-l="en">EN</button>
+    </div>
+  </div>
+  <div class="page" id="page"></div>
+  <nav id="nav">
+    <button data-p="all" class="on"><span class="ic">&#128293;</span><span id="n_all"></span></button>
+    <button data-p="mine"><span class="ic">&#128205;</span><span id="n_mine"></span></button>
+    <button data-p="sell" class="plus"><span class="ic">+</span><span id="n_sell"></span></button>
+    <button data-p="rate"><span class="ic">&#11088;</span><span id="n_rate"></span></button>
+    <button data-p="acc"><span class="ic">&#128100;</span><span id="n_acc"></span></button>
+  </nav>
+</div>
+<div id="toast"></div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+const T = {
+ uz: {tag:"Elektronika auksioni", getcode:"Kod olish", codehint:"Tasdiqlash kodi (demo)", enter:"Kirish",
+  all:"Auksion", mine:"Viloyatim", sell:"Sotish", rate:"Reyting", acc:"Hisob",
+  allh:"Barcha auksionlar", mineh:"Mening viloyatim: Qashqadaryo", sellh:"Sotish uchun ariza",
+  rateh:"Do'konlar reytingi", acch:"Hisobim",
+  bid:"Taklif", current:"Joriy narx", ends:"Tugashiga", open:"Ochiq", sealed:"Yopiq", buy:"Hoziroq olish",
+  model:"Model", mem:"Xotira hajmi", price:"Narx (so'm)", phone:"Aloqa raqami", photo:"Rasm / video yuklash",
+  send:"Ariza yuborish", sent:"Ariza yuborildi (demo)", bidok:"Taklif qabul qilindi (demo)",
+  note:"Hech qanday MCHJ kerak emas. Ma'lumotni qoldiring, tekshirilgan do'konlar siz bilan bog'lanadi.",
+  balance:"Balans", myreq:"Mening arizalarim", mybids:"Mening takliflarim", settings:"Sozlamalar", logout:"Chiqish",
+  reviews:"sharh", cats:["Telefon","Kompyuter","Konditsioner","Maishiy texnika","Planshet"]},
+ ru: {tag:"Аукцион электроники", getcode:"Получить код", codehint:"Код подтверждения (демо)", enter:"Войти",
+  all:"Аукцион", mine:"Мой регион", sell:"Продать", rate:"Рейтинг", acc:"Счёт",
+  allh:"Все аукционы", mineh:"Мой регион: Кашкадарья", sellh:"Заявка на продажу",
+  rateh:"Рейтинг магазинов", acch:"Мой счёт",
+  bid:"Ставка", current:"Текущая цена", ends:"До конца", open:"Открытый", sealed:"Закрытый", buy:"Купить сейчас",
+  model:"Модель", mem:"Объём памяти", price:"Цена (сум)", phone:"Контактный номер", photo:"Загрузить фото / видео",
+  send:"Отправить заявку", sent:"Заявка отправлена (демо)", bidok:"Ставка принята (демо)",
+  note:"Открывать компанию не нужно. Оставьте данные, проверенные магазины свяжутся с вами.",
+  balance:"Баланс", myreq:"Мои заявки", mybids:"Мои ставки", settings:"Настройки", logout:"Выйти",
+  reviews:"отзывов", cats:["Телефон","Компьютер","Кондиционер","Бытовая техника","Планшет"]},
+ en: {tag:"Electronics auction", getcode:"Get code", codehint:"Verification code (demo)", enter:"Enter",
+  all:"Auction", mine:"My region", sell:"Sell", rate:"Ratings", acc:"Account",
+  allh:"All auctions", mineh:"My region: Qashqadaryo", sellh:"Sell request",
+  rateh:"Shop ratings", acch:"My account",
+  bid:"Bid", current:"Current price", ends:"Ends in", open:"Open", sealed:"Sealed", buy:"Buy now",
+  model:"Model", mem:"Storage", price:"Price (UZS)", phone:"Contact number", photo:"Upload photo / video",
+  send:"Send request", sent:"Request sent (demo)", bidok:"Bid accepted (demo)",
+  note:"No company needed. Leave the details and verified shops will contact you.",
+  balance:"Balance", myreq:"My requests", mybids:"My bids", settings:"Settings", logout:"Log out",
+  reviews:"reviews", cats:["Phones","Computers","Air conditioners","Appliances","Tablets"]}
+};
+
+const ICONS=["\uD83D\uDCF1","\uD83D\uDCBB","\u2744\uFE0F","\uD83E\uDDFA","\uD83D\uDCDF"];
+const ITEMS=[
+ {n:"iPhone 15 Pro 256GB",s:"Texno Shop",r:4.9,c:182,p:11200000,t:"open",c0:0,reg:true,e:"02:14:30"},
+ {n:"Samsung Galaxy S24 128GB",s:"Mobi Zone",r:4.8,c:140,p:8900000,t:"sealed",c0:0,reg:true,e:"05:40:10"},
+ {n:"MacBook Air M1",s:"Digital Plaza",r:4.7,c:96,p:9800000,t:"buy",c0:1,reg:false,e:"01:05:00"},
+ {n:"Artel Konditsioner 12",s:"Sovuq Servis",r:4.6,c:61,p:4300000,t:"open",c0:2,reg:true,e:"09:20:45"},
+ {n:"Xiaomi Redmi Note 13",s:"Mobi Zone",r:4.8,c:140,p:2100000,t:"open",c0:0,reg:true,e:"00:48:12"},
+ {n:"Kir yuvish mashinasi 6kg",s:"Uy Texnika",r:4.5,c:44,p:3600000,t:"sealed",c0:3,reg:false,e:"12:00:00"},
+ {n:"iPad 9 64GB",s:"Digital Plaza",r:4.7,c:96,p:4900000,t:"buy",c0:4,reg:true,e:"03:30:00"}
+];
+const SHOPS=[
+ ["Texno Shop",4.9,182],["Mobi Zone",4.8,140],["Digital Plaza",4.7,96],["Sovuq Servis",4.6,61],["Uy Texnika",4.5,44]
+];
+
+let lang="uz", page="all", cat=-1, ratecat=0;
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const fmt=n=>n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+function stars(r){return '<span class="star">\u2605 '+r.toFixed(1)+'</span>'}
+
+function applyLang(){
+ const L=T[lang];
+ $("#t_tag").textContent=L.tag; $("#getcode").textContent=L.getcode;
+ $("#t_codehint").textContent=L.codehint; $("#enter").textContent=L.enter;
+ ["all","mine","sell","rate","acc"].forEach(k=>$("#n_"+k).textContent=L[k]);
+ $$(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+ render();
+}
+
+function card(it){
+ const L=T[lang];
+ const price=it.t==="buy"?'<div class="sub">'+L.buy+'</div>':'';
+ return '<div class="card"><div class="img">'+ICONS[it.c0]+'</div><div class="cb">'+
+  '<div class="row" style="margin-top:0"><div class="title">'+it.n+'</div><span class="badge b-'+(it.t==="buy"?"buy":it.t)+'">'+L[it.t==="buy"?"buy":it.t]+'</span></div>'+
+  '<div class="shop">'+it.s+' &middot; '+stars(it.r)+' ('+it.c+' '+L.reviews+')</div>'+
+  '<div class="row"><div><div class="sub">'+L.current+'</div><div class="price">'+fmt(it.p)+' so\'m</div></div>'+
+  '<div><div class="sub">'+L.ends+' '+it.e+'</div><button class="bid" onclick="toast(T[lang].bidok)">'+L.bid+' +50 000</button></div></div>'+
+  '</div></div>';
+}
+
+function pageList(onlyMine){
+ const L=T[lang];
+ let list=ITEMS.filter(i=>!onlyMine||i.reg).sort((a,b)=>b.r-a.r||b.c-a.c);
+ if(cat>=0) list=list.filter(i=>i.c0===cat);
+ const chips='<div class="chips"><button class="chip '+(cat<0?'on':'')+'" onclick="cat=-1;render()">\u2605</button>'+
+  L.cats.map((c,i)=>'<button class="chip '+(cat===i?'on':'')+'" onclick="cat='+i+';render()">'+c+'</button>').join('')+'</div>';
+ return '<div class="h">'+(onlyMine?L.mineh:L.allh)+'</div>'+chips+list.map(card).join('');
+}
+
+function pageSell(){
+ const L=T[lang];
+ return '<div class="h">'+L.sellh+'</div><div class="sell">'+
+  '<label>'+L.model+'</label><input class="field" placeholder="iPhone 13">'+
+  '<label>'+L.mem+'</label><input class="field" placeholder="128 GB">'+
+  '<label>'+L.price+'</label><input class="field" type="tel" placeholder="4 000 000">'+
+  '<label>'+L.phone+'</label><input class="field" type="tel" placeholder="+998">'+
+  '<div class="up" onclick="toast(T[lang].photo)">\uD83D\uDCF7 '+L.photo+'</div>'+
+  '<button class="btn" style="margin-top:10px" onclick="toast(T[lang].sent)">'+L.send+'</button>'+
+  '<div class="note">'+L.note+'</div></div>';
+}
+
+function pageRate(){
+ const L=T[lang];
+ const chips='<div class="chips">'+L.cats.map((c,i)=>'<button class="chip '+(ratecat===i?'on':'')+'" onclick="ratecat='+i+';render()">'+ICONS[i]+' '+c+'</button>').join('')+'</div>';
+ const rows=SHOPS.map((s,i)=>'<div class="shoprow"><div class="rank '+(i===0?'r1':'')+'">'+(i+1)+'</div><div class="av">'+ICONS[ratecat]+'</div>'+
+  '<div class="grow"><div class="title">'+s[0]+'</div><div class="sub">'+s[2]+' '+L.reviews+'</div></div>'+stars(s[1])+'</div>').join('');
+ return '<div class="h">'+L.rateh+'</div>'+chips+rows;
+}
+
+function pageAcc(){
+ const L=T[lang];
+ return '<div class="h">'+L.acch+'</div><div class="acc"><div class="sub" style="color:#dfe4ff">'+L.balance+'</div><div class="big">0 so\'m</div></div>'+
+  [L.myreq,L.mybids,L.settings,L.logout].map(x=>'<div class="menu"><span>'+x+'</span><span>&rsaquo;</span></div>').join('');
+}
+
+function render(){
+ const p=$("#page");
+ if(page==="all")p.innerHTML=pageList(false);
+ else if(page==="mine")p.innerHTML=pageList(true);
+ else if(page==="sell")p.innerHTML=pageSell();
+ else if(page==="rate")p.innerHTML=pageRate();
+ else p.innerHTML=pageAcc();
+ $$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===page));
+}
+
+$("#getcode").onclick=()=>{
+ const c=String(Math.floor(1000+Math.random()*9000));
+ $("#democode").textContent=c; $("#codezone").classList.remove("hidden");
+};
+$("#enter").onclick=()=>{
+ $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); applyLang();
+};
+$$(".langs button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;applyLang()});
+$$("nav button").forEach(b=>b.onclick=()=>{page=b.dataset.p;render()});
+applyLang();
+</script>
+</body>
+</html>
